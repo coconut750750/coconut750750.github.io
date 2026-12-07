@@ -1,5 +1,4 @@
 #games-header {
-    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -13,16 +12,27 @@
     font-size: 32px;
 }
 
-#games-header .fa {
-    position: absolute;
-    left: 5vw;
+/* Fixed top-left, mirroring the light/dark switch at top-right. */
+#back-link {
+    position: fixed;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    margin: 1vw;
+    height: 26px;
+    display: flex;
+    align-items: center;
     color: var(--textcolor);
-    font-size: 24px;
     text-decoration: none;
     transition: color 250ms !important;
 }
 
-#games-header .fa:hover {
+#back-link svg {
+    width: 24px;
+    height: 24px;
+}
+
+#back-link:hover {
     color: var(--accentcolor);
 }
 
