@@ -90,15 +90,15 @@ app.controller('portfolio-controller', ['$scope', function($scope) {
     //     img_src: 'img/imusi.png',
     //     source: 'https://github.com/choiboy98/imusi',
     //     link: 'https://imusi.herokuapp.com'
-    }, {
-        name: 'Waffle',
-        brief: 'Restaurant Picker',
-        description: 'A web app that helps indecisive users choose where to eat by ranking restaurants\
-                      in a competition similar to a bracket-style tournament. Users\
-                      pick a restaurant between several pairs until there is a clear winner.',
-        time_frame: 'Aug 2018',
-        img_src: 'img/waffle.png',
-        link: 'https://waffle.brandon-wang.com/'
+    // }, {
+    //     name: 'Waffle',
+    //     brief: 'Restaurant Picker',
+    //     description: 'A web app that helps indecisive users choose where to eat by ranking restaurants\
+    //                   in a competition similar to a bracket-style tournament. Users\
+    //                   pick a restaurant between several pairs until there is a clear winner.',
+    //     time_frame: 'Aug 2018',
+    //     img_src: 'img/waffle.png',
+    //     link: 'https://waffle.brandon-wang.com/'
     // }, {
     //     name: 'Shapify',
     //     brief: 'Recreating Images with Polygons',
@@ -117,14 +117,14 @@ app.controller('portfolio-controller', ['$scope', function($scope) {
         // time_frame: 'Feb 2018 - Jul 2018',
         // img_src: 'img/pokai.png',
         // source: 'https://github.com/coconut750750/pokai'
-    }, {
-        name: 'Out of Ammo',
-        brief: 'Infinite Runner',
-        description: 'Simple geometric infinite runner where you only have one bullet that bounces around the map.\
-                      Implements object pooling and procedural generation to create the map.',
-        time_frame: 'Aug 2018',
-        img_src: 'img/outofammo.png',
-        link: 'https://outofammo.now.sh'
+    // }, {
+    //     name: 'Out of Ammo',
+    //     brief: 'Infinite Runner',
+    //     description: 'Simple geometric infinite runner where you only have one bullet that bounces around the map.\
+    //                   Implements object pooling and procedural generation to create the map.',
+    //     time_frame: 'Aug 2018',
+    //     img_src: 'img/outofammo.png',
+    //     link: 'https://outofammo.now.sh'
     // }, {
     //     name: 'Heist',
     //     brief: '2D Adventure Game',
