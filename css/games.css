@@ -1,0 +1,33 @@
+#games-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 8vh;
+    padding-bottom: 4vh;
+}
+
+#games-header p {
+    color: var(--textcolor);
+    font-family: 'Roboto Condensed', 'Roboto', sans-serif;
+    font-size: 32px;
+}
+
+#games-header .fa {
+    position: absolute;
+    left: 5vw;
+    color: var(--textcolor);
+    font-size: 24px;
+    text-decoration: none;
+    transition: color 250ms !important;
+}
+
+#games-header .fa:hover {
+    color: var(--accentcolor);
+}
+
+/* Cards sit right under the header instead of a full screen below it. */
+#portfolio-main {
+    position: static;
+    margin-top: 0;
+}

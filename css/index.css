@@ -31,3 +31,19 @@
     text-decoration: none;
 
 }
+
+/* Outline icon links (e.g. games): match the font icons' size and hover. */
+#home-main .icon-link {
+    color: var(--bgcolor);
+    transition: color 250ms !important;
+}
+
+#home-main .icon-link:hover {
+    color: var(--accentcolor);
+}
+
+#home-main .icon-link svg {
+    width: 28px;
+    height: 28px;
+    vertical-align: -3px;
+}
