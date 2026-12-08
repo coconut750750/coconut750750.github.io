@@ -20,7 +20,7 @@ app.controller('portfolio-controller', ['$scope', function($scope) {
         link: 'https://finding-friends.brandon-wang.com/',
     }, {
         name: 'Encrypto',
-        brief: 'Code-Deciphering Word Game',
+        brief: 'Code-Deciphering Game',
         description: 'A word game for 4+ players. Over the course of the game, you will\
                      encode and decode secret codes for your teammates given a shared key phrase, while\
                      attempting to intercept your opponent\'s secret codes.',
@@ -29,7 +29,7 @@ app.controller('portfolio-controller', ['$scope', function($scope) {
         link: 'https://encrypto.brandon-wang.com/',
     }, {
         name: 'Mahjong',
-        brief: 'Four-player Chinese Tile Game',
+        brief: 'Chinese Tile Game',
         description: 'The classic Chinese Mahjong game for four players. The objective of the game is to\
                      get a hand with four sets of three and a pair. This app features an elegant drag and drop user\
                      interface and multiple orientation options, list and circle view, for mobile support.',

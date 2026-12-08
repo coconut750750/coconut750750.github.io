@@ -1,14 +1,11 @@
 <!doctype html>
-<html>
+<html lang="en">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <title>Games | Brandon Wang</title>
 
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css" integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.2.0/css/all.css" integrity="sha384-hWVjflwFxL6sNzntih27bfxkr27PmbbK/iSvJ+a4+0owXq79v+lsFkW54bOGbiDQ" crossorigin="anonymous">
     <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.2/angular.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.4.1.min.js" integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"></script>
 
@@ -16,22 +13,15 @@
     <link href="https://fonts.googleapis.com/css?family=Roboto+Condensed" rel="stylesheet">
 
     <link rel="stylesheet" type="text/css" href="css/style.css">
-    <link rel="stylesheet" type="text/css" href="css/background.css">
-    <link rel="stylesheet" type="text/css" href="css/portfolio.css">
-    <link rel="stylesheet" type="text/css" href="css/games.css">
     <link rel="stylesheet" type="text/css" href="css/light-dark.css">
+    <link rel="stylesheet" type="text/css" href="css/games.css">
 
     <script src="js/portfolio-controller.js"></script>
-    <script src="js/content-control.js"></script>
+    <script src="js/games.js"></script>
     <script src="js/light-dark-mode.js"></script>
 </head>
 
-<body class="" ng-app="portfolio">
-    <div id="background">
-        <div id="top-trap"></div>
-        <div id="bot-trap"></div>
-    </div>
-
+<body ng-app="portfolio">
     <div id="light-dark-toggle">
         <input type="checkbox" id="switch" name="theme" /><label for="switch">Toggle</label>
     </div>
@@ -43,35 +33,60 @@
         </svg>
     </a>
 
-    <div id="games-header" class="container-fluid">
-        <p class="header text-uppercase mb-0">Games</p>
-    </div>
+    <main class="page" ng-controller="portfolio-controller" ng-cloak>
+        <h1 class="page-title">Game Library</h1>
 
-    <div id="portfolio-main" class="container-fluid" ng-controller="portfolio-controller">
-        <div ng-repeat="project in projects" class="mx-auto">
-            <div class="project card-container" style="float: left;">
-                <div class="card-outer">
-                    <div class="card" onclick="rotateCard(this)">
-                        <div class="front">
-                            <img ng-if="project.img_src" class="card-img-top" ng-src="{{ project.img_src }}"/>
-                            <div class="card-body">
-                                <h5 class="card-title mb-2">{{ project.name }}</h5>
-                                <h6 class="card-subtitle mb-2 text-muted">{{ project.brief }}</h6>
-                            </div>
-                        </div>
-
-                        <div class="back">
-                            <div class="card-body">
-                                <p class="card-text">{{ project.description }}</p>
-                                <a ng-if="project.link" href="{{ project.link }}" target="_blank" class="card-text" role="button">Try It!</a>
-                                <a ng-if="project.source" href="{{ project.source }}" target="_blank" class="card-text" role="button">GitHub</a>
-                            </div>
-                        </div>
+        <div class="bento">
+            <article class="tile" ng-repeat="project in projects">
+                <a class="tile-body" ng-href="{{ project.link }}" target="_blank" rel="noopener">
+                    <div class="shot">
+                        <img ng-src="{{ project.img_src }}" alt="">
                     </div>
-                </div>
-            </div>
+
+                    <div class="cap">
+                        <h2 class="name">{{ project.name }}</h2>
+                        <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="5" y1="12" x2="19" y2="12"/>
+                            <polyline points="12 5 19 12 12 19"/>
+                        </svg>
+                        <p class="brief">{{ project.brief }}</p>
+                    </div>
+                </a>
+
+                <button class="info" type="button" ng-click="showInfo(project)" aria-label="About {{ project.name }}">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="12" y1="11" x2="12" y2="17"/>
+                        <line x1="12" y1="7" x2="12.01" y2="7"/>
+                    </svg>
+                </button>
+            </article>
         </div>
-    </div>
+
+        <!-- Detail panel, opened by a tile's info button (see js/games.js). -->
+        <dialog class="panel" game-dialog aria-labelledby="panel-name">
+            <button class="panel-close" type="button" ng-click="closeInfo()" aria-label="Close">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                </svg>
+            </button>
+
+            <img class="panel-shot" ng-src="{{ selected.img_src }}" alt="">
+
+            <div class="panel-text">
+                <h2 class="name" id="panel-name">{{ selected.name }}</h2>
+                <p class="brief">{{ selected.brief }}</p>
+                <p class="panel-desc">{{ selected.description }}</p>
+                <a class="panel-play" ng-if="selected.link" ng-href="{{ selected.link }}" target="_blank" rel="noopener">
+                    Play
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                        <polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                </a>
+            </div>
+        </dialog>
+    </main>
 </body>
 
 </html>
