@@ -1,32 +1,19 @@
 var app = angular.module("portfolio", []);
 app.controller('portfolio-controller', ['$scope', function($scope) {
+    // Listed oldest first: add new games at the END of this list. A game's
+    // place in the list is its tile letter in css/games.css (1st = a, 2nd = b,
+    // ...), and the layout maps there put newer games higher up the page.
     $scope.projects = [
     {
-        name: 'Read the Room',
-        brief: 'Party Game',
-        description: 'A poll-based party game where you answer polls and test out your ability to\
-                     read your friends.',
-        time_frame: 'Sept 2026 - now',
-        img_src: 'img/readtheroom.png',
-        link: 'https://readtheroom.brandon-wang.com/',
-    }, {
-        name: 'Finding Friends',
-        brief: 'Trick-Taking Card Game',
-        description: 'The popular Chinese trick-taking game also known as Shengji or Tractor.\
-                     Play with up to 12 players and 6 decks. Or, play against some heuristic-based\
-                     AI players.',
-        time_frame: 'Apr 2026 - now',
-        img_src: 'img/finding_friends.png',
-        link: 'https://finding-friends.brandon-wang.com/',
-    }, {
-        name: 'Encrypto',
-        brief: 'Code-Deciphering Game',
-        description: 'A word game for 4+ players. Over the course of the game, you will\
-                     encode and decode secret codes for your teammates given a shared key phrase, while\
-                     attempting to intercept your opponent\'s secret codes.',
-        time_frame: 'Apr 2026 - now',
-        img_src: 'img/encrypto.png',
-        link: 'https://encrypto.brandon-wang.com/',
+        name: 'Pseudonyms',
+        brief: 'Word-based Party Game',
+        description: 'An interactive multiplayer word game based off the popular board game Codenames.\
+                     It features the classic, competitve version as well as a collaborative version for smaller groups.\
+                     This project was born during the 2020 quarantine; I was bored and wanted to play with my friends,\
+                     who were all over the globe. Not sure if I had more fun making this or playing it after.',
+        time_frame: 'Apr 2020 - now',
+        img_src: 'img/pseudonyms.png',
+        link: 'https://pseudonyms.brandon-wang.com/',
     }, {
         name: 'Mahjong',
         brief: 'Chinese Tile Game',
@@ -37,15 +24,31 @@ app.controller('portfolio-controller', ['$scope', function($scope) {
         img_src: 'img/mj.png',
         link: 'https://mj.brandon-wang.com/',
     }, {
-        name: 'Pseudonyms',
-        brief: 'Word-based Party Game',
-        description: 'An interactive multiplayer word game based off the popular board game Codenames.\
-                     It features the classic, competitve version as well as a collaborative version for smaller groups.\
-                     This project was born during the 2020 quarantine; I was bored and wanted to play with my friends,\
-                     who were all over the globe. Not sure if I had more fun making this or playing it after.',
-        time_frame: 'Apr 2020 - now',
-        img_src: 'img/pseudonyms.png',
-        link: 'https://pseudonyms.brandon-wang.com/',
+        name: 'Encrypto',
+        brief: 'Code-Deciphering Game',
+        description: 'A word game for 4+ players. Over the course of the game, you will\
+                     encode and decode secret codes for your teammates given a shared key phrase, while\
+                     attempting to intercept your opponent\'s secret codes.',
+        time_frame: 'Apr 2026 - now',
+        img_src: 'img/encrypto.png',
+        link: 'https://encrypto.brandon-wang.com/',
+    }, {
+        name: 'Finding Friends',
+        brief: 'Trick-Taking Card Game',
+        description: 'The popular Chinese trick-taking game also known as Shengji or Tractor.\
+                     Play with up to 12 players and 6 decks. Or, play against some heuristic-based\
+                     AI players.',
+        time_frame: 'Apr 2026 - now',
+        img_src: 'img/finding_friends.png',
+        link: 'https://finding-friends.brandon-wang.com/',
+    }, {
+        name: 'Read the Room',
+        brief: 'Party Game',
+        description: 'A poll-based party game where you answer polls and test out your ability to\
+                     read your friends.',
+        time_frame: 'Sept 2026 - now',
+        img_src: 'img/readtheroom.png',
+        link: 'https://readtheroom.brandon-wang.com/',
     // }, {
     //     name: 'Connoisseurs',
     //     brief: 'An Adult Party Game',
