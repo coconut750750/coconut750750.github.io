@@ -27,7 +27,7 @@
     </div>
 
     <a id="back-link" href="index.html" title="Back" aria-label="Back to home">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
             <line x1="19" y1="12" x2="5" y2="12"/>
             <polyline points="12 19 5 12 12 5"/>
         </svg>
@@ -47,7 +47,7 @@
 
                     <div class="cap">
                         <h2 class="name">{{ project.name }}</h2>
-                        <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <svg class="icon go" viewBox="0 0 24 24" aria-hidden="true">
                             <line x1="5" y1="12" x2="19" y2="12"/>
                             <polyline points="12 5 19 12 12 19"/>
                         </svg>
@@ -56,7 +56,7 @@
                 </a>
 
                 <button class="info" type="button" ng-click="showInfo(project)" aria-label="About {{ project.name }}">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                         <line x1="12" y1="11" x2="12" y2="17"/>
                         <line x1="12" y1="7" x2="12.01" y2="7"/>
                     </svg>
@@ -67,7 +67,7 @@
         <!-- Detail panel, opened by a tile's info button (see js/games.js). -->
         <dialog class="panel" game-dialog aria-labelledby="panel-name">
             <button class="panel-close" type="button" ng-click="closeInfo()" aria-label="Close">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                     <line x1="6" y1="6" x2="18" y2="18"/>
                     <line x1="18" y1="6" x2="6" y2="18"/>
                 </svg>
@@ -81,7 +81,7 @@
                 <p class="panel-desc">{{ selected.description }}</p>
                 <a class="panel-play" ng-if="selected.link" ng-href="{{ selected.link }}" target="_blank" rel="noopener">
                     Play
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                         <line x1="5" y1="12" x2="19" y2="12"/>
                         <polyline points="12 5 19 12 12 19"/>
                     </svg>
