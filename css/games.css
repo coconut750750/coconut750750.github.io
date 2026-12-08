@@ -47,9 +47,9 @@ body {
     padding: 88px 6vw 96px;
 }
 
-/* Desktop: use most of the window's width. */
+/* Desktop: fill the window, leaving 48px of padding on each side. */
 @media (min-width: 1000px) {
-    .page { max-width: 1400px; padding-left: 48px; padding-right: 48px; }
+    .page { max-width: none; padding-left: 48px; padding-right: 48px; }
 }
 
 /* Slanted blue stripe behind the heading, echoing the home page's band. Its
@@ -130,20 +130,24 @@ body {
     }
 }
 
-/* Desktop: 12 columns. Rows are as tall as a column is wide, so cells stay
-   square and tiles keep their shape however wide the page gets. */
+/* Desktop: 16 columns, 12px gaps. Rows are as tall as a column is wide, so
+   cells stay square and tiles keep their shape however wide the page gets.
+   More columns in the same width means smaller cells, and so smaller tiles.
+   (If you change the column count or the gap, change them in the row height
+   too: it is the page width, minus the 15 gaps, divided by the 16 columns.) */
 @media (min-width: 1000px) {
     .bento {
-        grid-template-columns: repeat(12, 1fr);
-        grid-auto-rows: calc((100cqi - 11 * 16px) / 12);
+        gap: 12px;
+        grid-template-columns: repeat(16, 1fr);
+        grid-auto-rows: calc((100cqi - 15 * 12px) / 16);
         grid-template-areas:
-            "a a a a a . . . . c c c"
-            "a a a a a b b b b c c c"
-            "a a a a a b b b b c c c"
-            "a a a a a b b b b d d d"
-            ". . e e e e e e e d d d"
-            ". . e e e e e e e d d d"
-            ". . e e e e e e e . . .";
+            "a a a a a . . . . . c c c c . ."
+            "a a a a a b b b b b c c c c . ."
+            "a a a a a b b b b b c c c c . ."
+            "a a a a a b b b b b . . d d d d"
+            ". . . e e e e e e e e e d d d d"
+            ". . . e e e e e e e e e d d d d"
+            ". . . e e e e e e e e e . . . .";
     }
 }
 
